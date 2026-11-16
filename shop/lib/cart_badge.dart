@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'models/cart.dart';
 
 class CartBadge extends StatelessWidget{
-  final int count;
-  final int total;
-  const CartBadge({super.key, required this.count, required this.total});
+  const CartBadge({super.key});
 
   @override
   Widget build(BuildContext context){
+    final n = context.select<Cart, int>((c) => c.count);
     return IconButton(
         onPressed: () {
           Navigator.of(context).pushNamed('/cart');
         },
-        icon: Badge(label: Text('$count | $total'), child: Icon(Icons.shopping_cart),)
+        icon: Badge(label: Text('$n'), child: Icon(Icons.shopping_cart),)
     );
   }
 }

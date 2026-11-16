@@ -1,37 +1,40 @@
 import 'package:flutter/material.dart';
-import 'main.dart';
+import 'models/book.dart';
 import 'cart_badge.dart';
+import 'models/cart.dart';
+import 'package:provider/provider.dart';
 
 class BooksScreen extends StatelessWidget{
-  final List<Book> cart;
-  final List<Book> books;
-  final void Function(Book) onAdd;
-  final int total;
-
-  const BooksScreen({super.key, required this.cart,required this.books, required this.onAdd, required this.total});
+  const BooksScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    debugPrint('BooksScreen build');
+    final cart = context.watch<Cart>();
 
     return Scaffold(
       appBar: AppBar(
         actions: [
-          CartBadge(count: cart.length, total: total),
+          CartBadge(),
         ],
       ),
       body: ListView.builder(
         itemBuilder: (context, index) {
-          debugPrint('row ${books[index].title}');
-
           return ListTile(
               title: Text(books[index].title),
               subtitle: Text(books[index].author),
-              trailing: cart.contains(books[index])
+              trailing: cart.items.contains(books[index])
                   ? Text('Added') :
               OutlinedButton(
                 onPressed: () {
-                  onAdd(books[index]);
+                  final ok = context.read<Cart>().add(books[index]);
+
+                  if(ok) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Added'),
+                      ),
+                    );
+                  }
                 },
                 child: Text('Add'),
               )
