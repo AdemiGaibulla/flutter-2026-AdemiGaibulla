@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:users_api2/core/storage/secure_store.dart';
 
 class AuthModel extends ChangeNotifier {

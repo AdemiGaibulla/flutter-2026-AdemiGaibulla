@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'users_model.dart';
-import 'user.dart';
+import 'models/user.dart';
 
 class NewUserScreen extends StatefulWidget {
   const NewUserScreen({super.key});

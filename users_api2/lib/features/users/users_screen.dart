@@ -12,7 +12,7 @@ import 'package:users_api2/features/settings/settings_screen.dart';
 import 'package:users_api2/features/settings/settings_model.dart';
 import 'package:users_api2/features/auth/auth_model.dart';
 import 'package:users_api2/features/auth/login_screen.dart';
-import 'package:users_api2/features/users/profile_screen.dart';
+import 'package:users_api2/features/profile/profile_screen.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
