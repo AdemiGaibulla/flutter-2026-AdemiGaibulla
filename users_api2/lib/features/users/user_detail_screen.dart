@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'user.dart';
+import 'models/user.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -12,10 +12,7 @@ class UserDetailScreen extends StatelessWidget {
   const UserDetailScreen({super.key, required this.user});
   final User user;
 
-  Future<void> openLink(
-      BuildContext context,
-      Uri uri,
-      ) async {
+  Future<void> openLink(BuildContext context, Uri uri) async {
     final messenger = ScaffoldMessenger.of(context);
     final launched = await launchUrl(uri);
 

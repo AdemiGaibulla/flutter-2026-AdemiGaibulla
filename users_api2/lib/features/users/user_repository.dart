@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:users_api2/core/api/api_client.dart';
 import 'package:users_api2/core/api/api_exception.dart';
 
-import 'user.dart';
+import 'models/user.dart';
 import 'users_cache.dart';
 
 class UsersResult {
