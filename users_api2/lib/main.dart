@@ -1,5 +1,4 @@
 import 'package:provider/provider.dart';
-import 'package:http/http.dart' as http;
 
 import 'core/api/api_client.dart';
 import 'features/users/user_repository.dart';
@@ -31,7 +30,7 @@ Future<void> main() async {
           create: (_) {
             final model = UsersModel(
               UserRepository(
-                ApiClient(http.Client(), secureStore: secureStore),
+                ApiClient(secureStore: secureStore),
               ),
             );
 
