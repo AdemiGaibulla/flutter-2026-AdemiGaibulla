@@ -5,13 +5,7 @@ import 'package:users_api2/core/api/api_exception.dart';
 
 import 'models/user.dart';
 import 'users_cache.dart';
-
-class UsersResult {
-  UsersResult({required this.items, required this.fromCache});
-
-  final List<User> items;
-  final bool fromCache;
-}
+import 'models/users_result.dart';
 
 class UserRepository {
   UserRepository(this._api) : _cache = UsersCache();
