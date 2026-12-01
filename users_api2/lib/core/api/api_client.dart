@@ -8,7 +8,7 @@ import 'api_exception.dart';
 
 import 'dart:developer';
 
-import 'package:users_api2/core/storage/secure_store.dart';
+import 'package:users_api2/core/storage/token_store.dart';
 
 class ApiClient {
   ApiClient({
@@ -17,7 +17,7 @@ class ApiClient {
     required this.secureStore,
   }) : _client = client ?? http.Client();
 
-  final SecureStore secureStore;
+  final TokenStore secureStore;
   final http.Client _client;
   final String host;
 

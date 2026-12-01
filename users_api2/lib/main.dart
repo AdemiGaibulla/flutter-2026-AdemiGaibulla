@@ -1,7 +1,7 @@
 import 'package:provider/provider.dart';
 
 import 'core/api/api_client.dart';
-import 'features/users/user_repository.dart';
+import 'features/users/http_user_repository.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
 
@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'features/settings/settings_model.dart';
 import 'features/auth/auth_model.dart';
 import 'core/storage/secure_store.dart';
+import 'features/users/user_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,11 +29,11 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(
           create: (_) {
-            final model = UsersModel(
-              UserRepository(
-                ApiClient(secureStore: secureStore),
-              ),
-            );
+            final api = ApiClient(secureStore: secureStore);
+
+            final UserRepository repo = HttpUserRepository(api);
+
+            final model = UsersModel(repo);
 
             model.load();
             return model;

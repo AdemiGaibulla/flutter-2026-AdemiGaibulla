@@ -1,17 +1,35 @@
 # users_api2
 
-A new Flutter project.
+Flutter application for managing users, built with feature-first architecture and dependency injection.
 
-## Getting Started
+## Architecture
+- Feature-first project structure
+- Repository interface with HTTP and fake implementations
+- Constructor-based dependency injection
+- Separate UI widgets and data models
+- API error handling with custom exceptions
 
-This project is a starting point for a Flutter application.
+## Testing
+- Model parsing tests
+- UsersModel tests with FakeUserRepository
+- HTTP repository error-handling tests
+- Widget tests for offline state and retry functionality
 
-A few resources to get you started if this is your first Flutter project:
+## Quality Checks
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+PS C:\dev\projects\users_api2> dart format .
+Formatted 32 files (5 changed) in 0.46 seconds. 
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+PS C:\dev\projects\users_api2> flutter analyze
+Analyzing users_api2...                                                 
+No issues found! (ran in 4.3s)
+
+PS C:\dev\projects\users_api2> flutter test
+00:05 +11: All tests passed! 
+
+PS C:\dev\projects\users_api2> bash tool/check_layers.sh
+Checking architecture layers...
+1. Checking HTTP imports...
+2. Checking Flutter Material imports...
+   Done
+
