@@ -4,15 +4,14 @@ import 'package:provider/provider.dart';
 import 'users_model.dart';
 
 import 'package:users_api2/core/api/api_exception.dart';
-
-import 'user_detail_screen.dart';
-import 'new_user_screen.dart';
-
-import 'package:users_api2/features/settings/settings_screen.dart';
 import 'package:users_api2/features/settings/settings_model.dart';
 import 'package:users_api2/features/auth/auth_model.dart';
 import 'package:users_api2/features/auth/login_screen.dart';
-import 'package:users_api2/features/profile/profile_screen.dart';
+
+import 'widgets/users_error_view.dart';
+import 'widgets/users_header.dart';
+import 'widgets/users_empty_view.dart';
+import 'widgets/users_list_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -42,89 +41,22 @@ class UsersScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Users'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.person),
-            tooltip: 'Profile',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => ProfileScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const SettingsScreen()),
-              );
-            },
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const NewUserScreen()),
-              );
-            },
-            child: const Text('New user'),
-          ),
-        ],
-      ),
+      appBar: const UsersHeader(),
       body: Builder(
         builder: (context) {
           if (model.isLoading) {
             return const Center(child: CircularProgressIndicator());
           } else if (model.error != null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(getErrorMessage(model.error!)),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: model.load,
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
+            return UsersErrorView(
+              message: getErrorMessage(model.error!),
+              onRetry: model.load,
             );
           } else {
             return RefreshIndicator(
               onRefresh: model.refresh,
-              child: ListView(
-                children: [
-                  if (model.fromCache)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      color: Colors.indigo,
-                      child: const Text(
-                        'Saved data. No connection',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.black),
-                      ),
-                    ),
-                  ...users.map((user) {
-                    return ListTile(
-                      title: Text(user.name),
-                      subtitle: Text(user.address.city),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => UserDetailScreen(user: user),
-                          ),
-                        );
-                      },
-                    );
-                  }),
-                ],
-              ),
+              child: users.isEmpty
+                  ? const UsersEmptyView()
+                  : UsersListView(users: users, fromCache: model.fromCache),
             );
           }
         },
