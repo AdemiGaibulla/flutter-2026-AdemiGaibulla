@@ -1,0 +1,117 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import '../core/api/api_client.dart';
+import '../core/config/env.dart';
+import '../core/storage/secure_store.dart';
+import '../core/storage/fake_secure_store.dart';
+import '../core/storage/token_store.dart';
+
+import '../features/auth/data/fake_auth_repository.dart';
+import '../features/auth/state/auth_notifier.dart';
+import '../features/auth/presentation/auth_gate.dart';
+
+import '../features/meals/data/meal_repository.dart';
+import '../features/meals/data/api_meal_repository.dart';
+import '../features/meals/data/fake_meal_repository.dart';
+import '../features/meals/state/meals_notifier.dart';
+import '../features/meals/presentation/meals_screen.dart';
+
+import 'app_theme.dart';
+import 'app_localizations.dart';
+
+class WeekPlateApp extends StatefulWidget {
+  const WeekPlateApp({super.key});
+
+  @override
+  State<WeekPlateApp> createState() => _WeekPlateAppState();
+}
+
+class _WeekPlateAppState extends State<WeekPlateApp> {
+  Locale _locale = const Locale('en');
+  ThemeMode _themeMode = ThemeMode.light;
+
+  late final ApiClient _apiClient;
+  late final AuthNotifier _authNotifier;
+  late final MealsNotifier _mealsNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _apiClient = ApiClient(baseUrl: Env.mealsHost);
+
+    TokenStore tokenStore;
+
+    if (Env.useFakes) {
+      tokenStore = FakeSecureStore();
+    } else {
+      tokenStore = SecureStore();
+    }
+
+    _authNotifier = AuthNotifier(
+      repository: FakeAuthRepository(),
+      tokenStore: tokenStore,
+    );
+
+    MealRepository mealRepository;
+
+    if (Env.useFakes) {
+      mealRepository = FakeMealRepository();
+    } else {
+      mealRepository = ApiMealRepository(_apiClient);
+    }
+
+    _mealsNotifier = MealsNotifier(mealRepository);
+  }
+
+
+  void changeLanguage(String languageCode) {
+    setState(() {
+      _locale = Locale(languageCode);
+    });
+  }
+
+  void changeTheme(ThemeMode themeMode) {
+    setState(() {
+      _themeMode = themeMode;
+    });
+  }
+
+  @override
+  void dispose() {
+    _authNotifier.dispose();
+    _mealsNotifier.dispose();
+    _apiClient.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'WeekPlate',
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: _themeMode,
+      locale: _locale,
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ru'),
+        Locale('kk'),
+      ],
+      localizationsDelegates: const [
+        AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+        home: AuthGate(
+          notifier: _authNotifier,
+          homeScreen: MealsScreen(
+            notifier: _mealsNotifier,
+          ),
+        ),
+    );
+  }
+}
