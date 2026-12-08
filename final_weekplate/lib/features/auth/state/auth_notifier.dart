@@ -7,10 +7,7 @@ class AuthNotifier extends ChangeNotifier {
   final AuthRepository _repository;
   final TokenStore _tokenStore;
 
-  AuthNotifier({
-    required this._repository,
-    required this._tokenStore,
-  });
+  AuthNotifier({required this._repository, required this._tokenStore});
 
   bool isLoading = true;
   bool isAuthenticated = false;

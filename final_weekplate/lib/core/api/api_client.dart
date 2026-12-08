@@ -10,31 +10,21 @@ class ApiClient {
   final http.Client _client;
   final String baseUrl;
 
-  ApiClient({
-    required this.baseUrl,
-    http.Client? client,
-  }) : _client = client ?? http.Client();
+  ApiClient({required this.baseUrl, http.Client? client})
+    : _client = client ?? http.Client();
 
-  Future<dynamic> get(
-      String path, {
-        Map<String, String>? headers,
-      }) async {
+  Future<dynamic> get(String path, {Map<String, String>? headers}) async {
     return _send(() {
-      return _client.get(
-        Uri.parse('$baseUrl$path'),
-        headers: headers,
-      );
+      return _client.get(Uri.parse('$baseUrl$path'), headers: headers);
     });
   }
 
   Future<dynamic> post(
-      String path, {
-        Object? body,
-        Map<String, String>? headers,
-      }) async {
-    Map<String, String> requestHeaders = {
-      'Content-Type': 'application/json',
-    };
+    String path, {
+    Object? body,
+    Map<String, String>? headers,
+  }) async {
+    Map<String, String> requestHeaders = {'Content-Type': 'application/json'};
 
     if (headers != null) {
       requestHeaders.addAll(headers);
@@ -50,13 +40,11 @@ class ApiClient {
   }
 
   Future<dynamic> put(
-      String path, {
-        Object? body,
-        Map<String, String>? headers,
-      }) async {
-    Map<String, String> requestHeaders = {
-      'Content-Type': 'application/json',
-    };
+    String path, {
+    Object? body,
+    Map<String, String>? headers,
+  }) async {
+    Map<String, String> requestHeaders = {'Content-Type': 'application/json'};
 
     if (headers != null) {
       requestHeaders.addAll(headers);
@@ -71,21 +59,13 @@ class ApiClient {
     });
   }
 
-  Future<dynamic> delete(
-      String path, {
-        Map<String, String>? headers,
-      }) async {
+  Future<dynamic> delete(String path, {Map<String, String>? headers}) async {
     return _send(() {
-      return _client.delete(
-        Uri.parse('$baseUrl$path'),
-        headers: headers,
-      );
+      return _client.delete(Uri.parse('$baseUrl$path'), headers: headers);
     });
   }
 
-  Future<dynamic> _send(
-      Future<http.Response> Function() request,
-      ) async {
+  Future<dynamic> _send(Future<http.Response> Function() request) async {
     try {
       final response = await request();
 
@@ -101,11 +81,8 @@ class ApiClient {
         throw ServerException(response.statusCode);
       }
 
-      if (response.statusCode < 200 ||
-          response.statusCode >= 300) {
-        throw BadResponseException(
-          'HTTP ${response.statusCode}',
-        );
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw BadResponseException('HTTP ${response.statusCode}');
       }
 
       if (response.body.isEmpty) {
@@ -115,27 +92,16 @@ class ApiClient {
       try {
         return jsonDecode(response.body);
       } on FormatException catch (e) {
-        log(
-          'Invalid JSON response: $e',
-          name: 'ApiClient',
-        );
+        log('Invalid JSON response: $e', name: 'ApiClient');
 
-        throw const BadResponseException(
-          'Invalid JSON response',
-        );
+        throw const BadResponseException('Invalid JSON response');
       }
     } on SocketException catch (e) {
-      log(
-        'No connection: $e',
-        name: 'ApiClient',
-      );
+      log('No connection: $e', name: 'ApiClient');
 
       throw const NoConnectionException();
     } on http.ClientException catch (e) {
-      log(
-        'Request failed: $e',
-        name: 'ApiClient',
-      );
+      log('Request failed: $e', name: 'ApiClient');
 
       throw const NoConnectionException();
     }

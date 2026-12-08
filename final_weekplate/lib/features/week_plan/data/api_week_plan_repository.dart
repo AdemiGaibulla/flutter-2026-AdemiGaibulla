@@ -8,10 +8,7 @@ class ApiWeekPlanRepository implements WeekPlanRepository {
   final ApiClient _client;
   final MealRepository _mealRepository;
 
-  ApiWeekPlanRepository(
-      this._client,
-      this._mealRepository,
-      );
+  ApiWeekPlanRepository(this._client, this._mealRepository);
 
   @override
   Future<List<PlannedMeal>> getWeekPlan() async {
@@ -53,11 +50,7 @@ class ApiWeekPlanRepository implements WeekPlanRepository {
   }) async {
     await _client.post(
       '/weekPlans',
-      body: {
-        'mealId': mealId,
-        'date': date,
-        'mealType': mealType,
-      },
+      body: {'mealId': mealId, 'date': date, 'mealType': mealType},
     );
   }
 
@@ -70,11 +63,7 @@ class ApiWeekPlanRepository implements WeekPlanRepository {
   }) async {
     await _client.put(
       '/weekPlans/$id',
-      body: {
-        'mealId': mealId,
-        'date': date,
-        'mealType': mealType,
-      },
+      body: {'mealId': mealId, 'date': date, 'mealType': mealType},
     );
   }
 

@@ -7,11 +7,7 @@ class AuthGate extends StatefulWidget {
   final AuthNotifier notifier;
   final Widget homeScreen;
 
-  const AuthGate({
-    super.key,
-    required this.notifier,
-    required this.homeScreen,
-  });
+  const AuthGate({super.key, required this.notifier, required this.homeScreen});
 
   @override
   State<AuthGate> createState() => _AuthGateState();
@@ -31,9 +27,7 @@ class _AuthGateState extends State<AuthGate> {
       builder: (context, child) {
         if (widget.notifier.isLoading) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
 

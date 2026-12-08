@@ -7,10 +7,7 @@ class AppLocalizations {
   AppLocalizations(this.locale);
 
   static AppLocalizations of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(
-      context,
-      AppLocalizations,
-    )!;
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const Map<String, Map<String, String>> _texts = {
@@ -57,8 +54,7 @@ class AppLocalizations {
   }
 }
 
-class AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const AppLocalizationsDelegate();
 
   @override
@@ -68,9 +64,7 @@ class AppLocalizationsDelegate
 
   @override
   Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(
-      AppLocalizations(locale),
-    );
+    return SynchronousFuture<AppLocalizations>(AppLocalizations(locale));
   }
 
   @override

@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../model/planned_meal.dart';
 import '../state/week_plan_notifier.dart';
+import '../../meals/state/meals_notifier.dart';
+import 'add_edit_meal_screen.dart';
 
 class WeekPlanScreen extends StatefulWidget {
   final WeekPlanNotifier notifier;
+  final MealsNotifier mealsNotifier;
 
   const WeekPlanScreen({
     super.key,
     required this.notifier,
+    required this.mealsNotifier,
   });
 
   @override
@@ -27,14 +31,30 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Week Plan'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return AddEditMealScreen(
+                      mealsNotifier: widget.mealsNotifier,
+                      weekPlanNotifier: widget.notifier,
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: AnimatedBuilder(
         animation: widget.notifier,
         builder: (context, child) {
           if (widget.notifier.isLoading) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (widget.notifier.errorMessage != null) {
@@ -54,9 +74,7 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
           }
 
           if (widget.notifier.plans.isEmpty) {
-            return const Center(
-              child: Text('Your week plan is empty'),
-            );
+            return const Center(child: Text('Your week plan is empty'));
           }
 
           return _buildPlanList(widget.notifier.plans);
@@ -72,21 +90,38 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
         final plan = plans[index];
 
         return Card(
-          margin: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 6,
-          ),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           child: ListTile(
             leading: _buildImage(plan.meal.image),
             title: Text(plan.meal.name),
-            subtitle: Text(
-              '${plan.date} • ${plan.mealType}',
-            ),
-            trailing: IconButton(
-              icon: const Icon(Icons.delete),
-              onPressed: () {
-                _confirmDelete(plan);
-              },
+            subtitle: Text('${plan.date} • ${plan.mealType}'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.edit),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return AddEditMealScreen(
+                            mealsNotifier: widget.mealsNotifier,
+                            weekPlanNotifier: widget.notifier,
+                            existingPlan: plan,
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () {
+                    _confirmDelete(plan);
+                  },
+                ),
+              ],
             ),
           ),
         );
@@ -124,9 +159,7 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Remove meal?'),
-          content: Text(
-            'Remove ${plan.meal.name} from your week plan?',
-          ),
+          content: Text('Remove ${plan.meal.name} from your week plan?'),
           actions: [
             TextButton(
               onPressed: () {

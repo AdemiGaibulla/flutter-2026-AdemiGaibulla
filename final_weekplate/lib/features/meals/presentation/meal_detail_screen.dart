@@ -33,16 +33,12 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Meal details'),
-      ),
+      appBar: AppBar(title: const Text('Meal details')),
       body: FutureBuilder<Meal?>(
         future: _mealFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError || snapshot.data == null) {
@@ -86,26 +82,18 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               errorBuilder: (context, error, stackTrace) {
                 return const SizedBox(
                   height: 220,
-                  child: Center(
-                    child: Icon(Icons.restaurant, size: 60),
-                  ),
+                  child: Center(child: Icon(Icons.restaurant, size: 60)),
                 );
               },
             ),
           const SizedBox(height: 20),
-          Text(
-            meal.name,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
+          Text(meal.name, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 12),
           Text('Category: ${meal.category}'),
           Text('Area: ${meal.area}'),
           const SizedBox(height: 24),
 
-          Text(
-            'Ingredients',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
+          Text('Ingredients', style: Theme.of(context).textTheme.titleLarge),
 
           const SizedBox(height: 8),
 
@@ -114,18 +102,13 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text(ingredient.name),
-                  ),
+                  Expanded(child: Text(ingredient.name)),
                   Text(ingredient.measure),
                 ],
               ),
             ),
           const SizedBox(height: 24),
-          Text(
-            'Instructions',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
+          Text('Instructions', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(meal.instructions),
         ],

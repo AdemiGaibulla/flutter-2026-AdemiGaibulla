@@ -38,25 +38,22 @@ class MealsNotifier extends ChangeNotifier {
   void searchMeals(String query) {
     _debounce?.cancel();
 
-    _debounce = Timer(
-      const Duration(milliseconds: 400),
-          () async {
-        isLoading = true;
-        errorMessage = null;
-        notifyListeners();
+    _debounce = Timer(const Duration(milliseconds: 400), () async {
+      isLoading = true;
+      errorMessage = null;
+      notifyListeners();
 
-        try {
-          meals = await _repository.getMeals(query);
-        } on ApiException {
-          errorMessage = 'Could not search meals';
-        } catch (e) {
-          errorMessage = 'Something went wrong';
-        }
+      try {
+        meals = await _repository.getMeals(query);
+      } on ApiException {
+        errorMessage = 'Could not search meals';
+      } catch (e) {
+        errorMessage = 'Something went wrong';
+      }
 
-        isLoading = false;
-        notifyListeners();
-      },
-    );
+      isLoading = false;
+      notifyListeners();
+    });
   }
 
   Future<Meal?> getMealById(String id) async {

@@ -15,10 +15,15 @@ import '../features/meals/data/meal_repository.dart';
 import '../features/meals/data/api_meal_repository.dart';
 import '../features/meals/data/fake_meal_repository.dart';
 import '../features/meals/state/meals_notifier.dart';
-import '../features/meals/presentation/meals_screen.dart';
 
 import 'app_theme.dart';
 import 'app_localizations.dart';
+import '../features/week_plan/data/week_plan_repository.dart';
+import '../features/week_plan/data/fake_week_plan_repository.dart';
+import '../features/week_plan/data/api_week_plan_repository.dart';
+import '../features/week_plan/state/week_plan_notifier.dart';
+
+import 'main_screen.dart';
 
 class WeekPlateApp extends StatefulWidget {
   const WeekPlateApp({super.key});
@@ -34,6 +39,7 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
   late final ApiClient _apiClient;
   late final AuthNotifier _authNotifier;
   late final MealsNotifier _mealsNotifier;
+  late final WeekPlanNotifier _weekPlanNotifier;
 
   @override
   void initState() {
@@ -63,8 +69,17 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
     }
 
     _mealsNotifier = MealsNotifier(mealRepository);
-  }
 
+    WeekPlanRepository weekPlanRepository;
+
+    if (Env.useFakes) {
+      weekPlanRepository = FakeWeekPlanRepository(mealRepository);
+    } else {
+      weekPlanRepository = ApiWeekPlanRepository(_apiClient, mealRepository);
+    }
+
+    _weekPlanNotifier = WeekPlanNotifier(weekPlanRepository);
+  }
 
   void changeLanguage(String languageCode) {
     setState(() {
@@ -83,6 +98,7 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
     _authNotifier.dispose();
     _mealsNotifier.dispose();
     _apiClient.close();
+    _weekPlanNotifier.dispose();
     super.dispose();
   }
 
@@ -95,23 +111,20 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
       locale: _locale,
-      supportedLocales: const [
-        Locale('en'),
-        Locale('ru'),
-        Locale('kk'),
-      ],
+      supportedLocales: const [Locale('en'), Locale('ru'), Locale('kk')],
       localizationsDelegates: const [
         AppLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-        home: AuthGate(
-          notifier: _authNotifier,
-          homeScreen: MealsScreen(
-            notifier: _mealsNotifier,
-          ),
+      home: AuthGate(
+        notifier: _authNotifier,
+        homeScreen: MainScreen(
+          mealsNotifier: _mealsNotifier,
+          weekPlanNotifier: _weekPlanNotifier,
         ),
+      ),
     );
   }
 }

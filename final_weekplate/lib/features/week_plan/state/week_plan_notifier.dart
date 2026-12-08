@@ -37,11 +37,7 @@ class WeekPlanNotifier extends ChangeNotifier {
     required String mealType,
   }) async {
     try {
-      await _repository.addMeal(
-        mealId: mealId,
-        date: date,
-        mealType: mealType,
-      );
+      await _repository.addMeal(mealId: mealId, date: date, mealType: mealType);
 
       await loadWeekPlan();
     } catch (e) {

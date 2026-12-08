@@ -5,10 +5,7 @@ import '../state/auth_notifier.dart';
 class LoginScreen extends StatefulWidget {
   final AuthNotifier notifier;
 
-  const LoginScreen({
-    super.key,
-    required this.notifier,
-  });
+  const LoginScreen({super.key, required this.notifier});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -55,10 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Text(
                   'Welcome to WeekPlate',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 32),
 

@@ -16,9 +16,7 @@ class FakeWeekPlanRepository implements WeekPlanRepository {
     List<PlannedMeal> result = [];
 
     for (final plan in _plans) {
-      final meal = await _mealRepository.getMealById(
-        plan['mealId']!,
-      );
+      final meal = await _mealRepository.getMealById(plan['mealId']!);
 
       result.add(
         PlannedMeal(

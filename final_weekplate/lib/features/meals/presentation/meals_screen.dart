@@ -7,18 +7,14 @@ import 'meal_detail_screen.dart';
 class MealsScreen extends StatefulWidget {
   final MealsNotifier notifier;
 
-  const MealsScreen({
-    super.key,
-    required this.notifier,
-  });
+  const MealsScreen({super.key, required this.notifier});
 
   @override
   State<MealsScreen> createState() => _MealsScreenState();
 }
 
 class _MealsScreenState extends State<MealsScreen> {
-  final TextEditingController _searchController =
-  TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -39,9 +35,7 @@ class _MealsScreenState extends State<MealsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('WeekPlate'),
-      ),
+      appBar: AppBar(title: const Text('WeekPlate')),
       body: Column(
         children: [
           Padding(
@@ -71,9 +65,7 @@ class _MealsScreenState extends State<MealsScreen> {
 
   Widget _buildContent() {
     if (widget.notifier.isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
+      return const Center(child: CircularProgressIndicator());
     }
 
     if (widget.notifier.errorMessage != null) {
@@ -81,9 +73,7 @@ class _MealsScreenState extends State<MealsScreen> {
     }
 
     if (widget.notifier.meals.isEmpty) {
-      return const Center(
-        child: Text('No meals found'),
-      );
+      return const Center(child: Text('No meals found'));
     }
 
     return _buildMealList(widget.notifier.meals);
@@ -112,16 +102,11 @@ class _MealsScreenState extends State<MealsScreen> {
         final meal = meals[index];
 
         return Card(
-          margin: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 6,
-          ),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           child: ListTile(
             leading: _buildImage(meal.image),
             title: Text(meal.name),
-            subtitle: Text(
-              '${meal.category} • ${meal.area}',
-            ),
+            subtitle: Text('${meal.category} • ${meal.area}'),
             onTap: () {
               Navigator.push(
                 context,
@@ -135,7 +120,7 @@ class _MealsScreenState extends State<MealsScreen> {
                 ),
               );
             },
-          )
+          ),
         );
       },
     );

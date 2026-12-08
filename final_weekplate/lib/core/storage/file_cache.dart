@@ -9,10 +9,7 @@ class FileCache {
     return File('${directory.path}/$name.json');
   }
 
-  Future<void> save(
-      String name,
-      String data,
-      ) async {
+  Future<void> save(String name, String data) async {
     final file = await _getFile(name);
     await file.writeAsString(data);
   }
