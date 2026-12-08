@@ -24,6 +24,7 @@ import '../features/week_plan/data/api_week_plan_repository.dart';
 import '../features/week_plan/state/week_plan_notifier.dart';
 
 import 'main_screen.dart';
+import '../core/storage/file_cache.dart';
 
 class WeekPlateApp extends StatefulWidget {
   const WeekPlateApp({super.key});
@@ -37,6 +38,7 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
   ThemeMode _themeMode = ThemeMode.light;
 
   late final ApiClient _apiClient;
+  late final ApiClient _planApiClient;
   late final AuthNotifier _authNotifier;
   late final MealsNotifier _mealsNotifier;
   late final WeekPlanNotifier _weekPlanNotifier;
@@ -44,8 +46,6 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
   @override
   void initState() {
     super.initState();
-
-    _apiClient = ApiClient(baseUrl: Env.mealsHost);
 
     TokenStore tokenStore;
 
@@ -60,12 +60,16 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
       tokenStore: tokenStore,
     );
 
+    _apiClient = ApiClient(baseUrl: Env.mealsHost);
+
+    _planApiClient = ApiClient(baseUrl: Env.planHost);
+
     MealRepository mealRepository;
 
     if (Env.useFakes) {
       mealRepository = FakeMealRepository();
     } else {
-      mealRepository = ApiMealRepository(_apiClient);
+      mealRepository = ApiMealRepository(_apiClient, FileCache());
     }
 
     _mealsNotifier = MealsNotifier(mealRepository);
@@ -75,7 +79,10 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
     if (Env.useFakes) {
       weekPlanRepository = FakeWeekPlanRepository(mealRepository);
     } else {
-      weekPlanRepository = ApiWeekPlanRepository(_apiClient, mealRepository);
+      weekPlanRepository = ApiWeekPlanRepository(
+        _planApiClient,
+        mealRepository,
+      );
     }
 
     _weekPlanNotifier = WeekPlanNotifier(weekPlanRepository);
@@ -98,6 +105,7 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
     _authNotifier.dispose();
     _mealsNotifier.dispose();
     _apiClient.close();
+    _planApiClient.close();
     _weekPlanNotifier.dispose();
     super.dispose();
   }
@@ -123,6 +131,11 @@ class _WeekPlateAppState extends State<WeekPlateApp> {
         homeScreen: MainScreen(
           mealsNotifier: _mealsNotifier,
           weekPlanNotifier: _weekPlanNotifier,
+          authNotifier: _authNotifier,
+          locale: _locale,
+          themeMode: _themeMode,
+          onLanguageChanged: changeLanguage,
+          onThemeChanged: changeTheme,
         ),
       ),
     );

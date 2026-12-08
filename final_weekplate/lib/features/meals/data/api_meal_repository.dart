@@ -1,12 +1,19 @@
+import 'dart:convert';
+
 import '../../../core/api/api_client.dart';
 import '../../../core/errors/api_exception.dart';
+import '../../../core/storage/file_cache.dart';
 import '../model/meal.dart';
 import 'meal_repository.dart';
 
 class ApiMealRepository implements MealRepository {
   final ApiClient _client;
+  final FileCache _fileCache;
 
-  ApiMealRepository(this._client);
+  ApiMealRepository(this._client, this._fileCache);
+
+  @override
+  bool isStale = false;
 
   @override
   Future<List<Meal>> getMeals(String search) async {
@@ -16,9 +23,28 @@ class ApiMealRepository implements MealRepository {
       query = 'a';
     }
 
-    final data = await _client.get(
-      '/search.php?s=${Uri.encodeQueryComponent(query)}',
-    );
+    final cacheName = 'meals_${Uri.encodeComponent(search.toLowerCase())}';
+
+    dynamic data;
+
+    try {
+      data = await _client.get(
+        '/search.php?s=${Uri.encodeQueryComponent(query)}',
+      );
+
+      await _fileCache.save(cacheName, jsonEncode(data));
+
+      isStale = false;
+    } on NoConnectionException {
+      final cachedData = await _fileCache.read(cacheName);
+
+      if (cachedData == null) {
+        rethrow;
+      }
+
+      data = jsonDecode(cachedData);
+      isStale = true;
+    }
 
     if (data is! Map<String, dynamic>) {
       throw const BadResponseException();

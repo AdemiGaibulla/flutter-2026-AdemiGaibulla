@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/app_localizations.dart';
 import '../state/auth_notifier.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -41,6 +42,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
     return Scaffold(
       body: Center(
         child: SingleChildScrollView(
@@ -50,26 +53,29 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'Welcome to WeekPlate',
-                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                Text(
+                  texts.get('welcome'),
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 32),
 
                 TextFormField(
                   controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: texts.get('email'),
+                    border: const OutlineInputBorder(),
                   ),
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Enter your email';
+                      return texts.get('enterEmail');
                     }
 
                     if (!value.contains('@')) {
-                      return 'Enter a valid email';
+                      return texts.get('validEmail');
                     }
 
                     return null;
@@ -80,14 +86,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 TextFormField(
                   controller: _passwordController,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: texts.get('password'),
+                    border: const OutlineInputBorder(),
                   ),
                   obscureText: true,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Enter your password';
+                      return texts.get('enterPassword');
                     }
 
                     return null;
@@ -117,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : _login,
                             child: widget.notifier.isLoading
                                 ? const CircularProgressIndicator()
-                                : const Text('Log in'),
+                                : Text(texts.get('login')),
                           ),
                         ),
                       ],

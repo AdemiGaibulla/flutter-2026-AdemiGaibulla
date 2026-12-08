@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/app_localizations.dart';
 import '../../meals/state/meals_notifier.dart';
 import '../model/planned_meal.dart';
 import '../state/week_plan_notifier.dart';
@@ -119,8 +120,12 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit Meal' : 'Add Meal')),
+      appBar: AppBar(
+        title: Text(_isEditing ? texts.get('editMeal') : texts.get('addMeal')),
+      ),
       body: AnimatedBuilder(
         animation: widget.mealsNotifier,
         builder: (context, child) {
@@ -130,7 +135,7 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
           }
 
           if (widget.mealsNotifier.meals.isEmpty) {
-            return const Center(child: Text('No meals available'));
+            return Center(child: Text(texts.get('noMealsAvailable')));
           }
 
           _selectedMealId ??= widget.mealsNotifier.meals.first.id;
@@ -144,9 +149,9 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
                 children: [
                   DropdownButtonFormField<String>(
                     initialValue: _selectedMealId,
-                    decoration: const InputDecoration(
-                      labelText: 'Choose meal',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: texts.get('chooseMeal'),
+                      border: const OutlineInputBorder(),
                     ),
                     items: widget.mealsNotifier.meals.map((meal) {
                       return DropdownMenuItem(
@@ -161,7 +166,7 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
                     },
                     validator: (value) {
                       if (value == null) {
-                        return 'Please choose a meal';
+                        return texts.get('pleaseChooseMeal');
                       }
                       return null;
                     },
@@ -169,7 +174,10 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
 
                   const SizedBox(height: 20),
 
-                  Text('Date', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    texts.get('date'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
 
                   const SizedBox(height: 8),
 
@@ -183,12 +191,22 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
 
                   DropdownButtonFormField<String>(
                     initialValue: _selectedMealType,
-                    decoration: const InputDecoration(
-                      labelText: 'Meal type',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: texts.get('mealType'),
+                      border: const OutlineInputBorder(),
                     ),
                     items: _mealTypes.map((type) {
-                      return DropdownMenuItem(value: type, child: Text(type));
+                      String label = type;
+
+                      if (type == 'Breakfast') {
+                        label = texts.get('breakfast');
+                      } else if (type == 'Lunch') {
+                        label = texts.get('lunch');
+                      } else if (type == 'Dinner') {
+                        label = texts.get('dinner');
+                      }
+
+                      return DropdownMenuItem(value: type, child: Text(label));
                     }).toList(),
                     onChanged: (value) {
                       if (value != null) {
@@ -211,7 +229,11 @@ class _AddEditMealScreenState extends State<AddEditMealScreen> {
                     onPressed: _isSaving ? null : _save,
                     child: _isSaving
                         ? const CircularProgressIndicator()
-                        : Text(_isEditing ? 'Save changes' : 'Add to plan'),
+                        : Text(
+                            _isEditing
+                                ? texts.get('saveChanges')
+                                : texts.get('addToPlan'),
+                          ),
                   ),
                 ],
               ),

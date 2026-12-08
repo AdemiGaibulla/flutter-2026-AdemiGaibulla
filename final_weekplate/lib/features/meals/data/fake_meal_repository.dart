@@ -44,6 +44,9 @@ class FakeMealRepository implements MealRepository {
   ];
 
   @override
+  bool get isStale => false;
+
+  @override
   Future<List<Meal>> getMeals(String search) async {
     if (search.isEmpty) {
       return _meals;

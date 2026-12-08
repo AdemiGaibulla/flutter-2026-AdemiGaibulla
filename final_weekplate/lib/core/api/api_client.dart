@@ -9,9 +9,13 @@ import '../errors/api_exception.dart';
 class ApiClient {
   final http.Client _client;
   final String baseUrl;
+  final Future<void> Function()? onUnauthorized;
 
-  ApiClient({required this.baseUrl, http.Client? client})
-    : _client = client ?? http.Client();
+  ApiClient({
+    required this.baseUrl,
+    http.Client? client,
+    this.onUnauthorized,
+  }) : _client = client ?? http.Client();
 
   Future<dynamic> get(String path, {Map<String, String>? headers}) async {
     return _send(() {
@@ -70,6 +74,7 @@ class ApiClient {
       final response = await request();
 
       if (response.statusCode == 401) {
+        await onUnauthorized?.call();
         throw const UnauthorizedException();
       }
 

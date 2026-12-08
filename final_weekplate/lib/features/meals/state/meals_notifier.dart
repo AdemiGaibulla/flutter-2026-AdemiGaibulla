@@ -18,6 +18,8 @@ class MealsNotifier extends ChangeNotifier {
 
   Timer? _debounce;
 
+  bool isStale = false;
+
   Future<void> loadMeals() async {
     isLoading = true;
     errorMessage = null;
@@ -25,6 +27,7 @@ class MealsNotifier extends ChangeNotifier {
 
     try {
       meals = await _repository.getMeals('');
+      isStale = _repository.isStale;
     } on ApiException {
       errorMessage = 'Could not load meals';
     } catch (e) {
@@ -45,6 +48,7 @@ class MealsNotifier extends ChangeNotifier {
 
       try {
         meals = await _repository.getMeals(query);
+        isStale = _repository.isStale;
       } on ApiException {
         errorMessage = 'Could not search meals';
       } catch (e) {

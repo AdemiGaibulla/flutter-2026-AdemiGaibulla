@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/app_localizations.dart';
 import '../model/meal.dart';
 import '../state/meals_notifier.dart';
 
@@ -32,8 +33,10 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Meal details')),
+      appBar: AppBar(title: Text(texts.get('mealDetails'))),
       body: FutureBuilder<Meal?>(
         future: _mealFuture,
         builder: (context, snapshot) {
@@ -46,7 +49,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Could not load meal'),
+                  Text(texts.get('couldNotLoadDetails')),
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: () {
@@ -54,7 +57,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                         _loadMeal();
                       });
                     },
-                    child: const Text('Retry'),
+                    child: Text(texts.get('retry')),
                   ),
                 ],
               ),
@@ -68,6 +71,8 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   }
 
   Widget _buildMealDetails(Meal meal) {
+    final texts = AppLocalizations.of(context);
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -89,14 +94,14 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           const SizedBox(height: 20),
           Text(meal.name, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 12),
-          Text('Category: ${meal.category}'),
-          Text('Area: ${meal.area}'),
+          Text('${texts.get('category')}: ${meal.category}'),
+          Text('${texts.get('area')}: ${meal.area}'),
           const SizedBox(height: 24),
-
-          Text('Ingredients', style: Theme.of(context).textTheme.titleLarge),
-
+          Text(
+            texts.get('ingredients'),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
-
           for (final ingredient in meal.ingredients)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
@@ -108,7 +113,10 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               ),
             ),
           const SizedBox(height: 24),
-          Text('Instructions', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            texts.get('instructions'),
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           Text(meal.instructions),
         ],
