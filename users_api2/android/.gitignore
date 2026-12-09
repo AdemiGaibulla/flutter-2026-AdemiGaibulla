@@ -12,3 +12,8 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json

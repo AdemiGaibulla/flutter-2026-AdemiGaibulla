@@ -1,0 +1,5 @@
+{
+  "ENV_NAME": "local",
+  "API_HOST": "https://jsonplaceholder.typicode.com",
+  "USE_FAKES": true
+}

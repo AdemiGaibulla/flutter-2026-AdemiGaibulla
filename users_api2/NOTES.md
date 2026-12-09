@@ -1,7 +1,7 @@
 # Practice 12 
 
 ## Level 1
-- Reviewed six packages: shared_preferences, flutter_secure_storage, path_provider, image_picker, permission_handler, url_launcher.
+- Rev[NOTES.md](NOTES.md)iewed six packages: shared_preferences, flutter_secure_storage, path_provider, image_picker, permission_handler, url_launcher.
 - `^` allows compatible versions; without it, the version is exact.
 - `pubspec.lock` stores resolved dependency versions.
 - `flutter pub outdated` checks for newer versions.
@@ -59,3 +59,11 @@ The issue occurred because the parser expected a String but received a double.
 - Verified that `HttpUserRepository` converts `TypeError` into `BadResponseException`.
 - Checked the project for `print()` calls. No application-level calls were found.
 - `flutter analyze` completed with no issues.
+
+# Practice 14 
+
+## Versioning
+
+- Version name (1.0.1) is displayed to users.
+- Build number (2) is used by the store.
+- Build number must increase with every new upload.

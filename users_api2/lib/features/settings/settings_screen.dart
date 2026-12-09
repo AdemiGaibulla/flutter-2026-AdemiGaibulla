@@ -5,6 +5,7 @@ import 'settings_model.dart';
 
 import 'package:users_api2/features/users/users_model.dart';
 import 'package:users_api2/features/auth/auth_model.dart';
+import 'package:users_api2/features/about/about_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -37,6 +38,17 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ],
               onChanged: settings.setCity,
+            ),
+            const SizedBox(height: 16),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AboutScreen()),
+                );
+              },
+              child: const Text('About'),
             ),
             SizedBox(height: 16),
             ElevatedButton(

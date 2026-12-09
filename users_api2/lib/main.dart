@@ -12,6 +12,8 @@ import 'features/settings/settings_model.dart';
 import 'features/auth/auth_model.dart';
 import 'core/storage/secure_store.dart';
 import 'features/users/user_repository.dart';
+import 'core/env.dart';
+import 'features/users/fake_user_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,15 +25,22 @@ Future<void> main() async {
 
   final secureStore = SecureStore();
   final token = await secureStore.readToken();
+  final api = ApiClient(secureStore: secureStore);
+  final savedHost = await prefs.getString('apiHost') ?? Env.host;
+  api.host = savedHost;
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
           create: (_) {
-            final api = ApiClient(secureStore: secureStore);
+            final UserRepository repo;
 
-            final UserRepository repo = HttpUserRepository(api);
+            if (Env.useFakes) {
+              repo = FakeUserRepository();
+            } else {
+              repo = HttpUserRepository(api);
+            }
 
             final model = UsersModel(repo);
 
@@ -40,8 +49,13 @@ Future<void> main() async {
           },
         ),
         ChangeNotifierProvider(
-          create: (_) =>
-              SettingsModel(prefs: prefs, darkMode: darkMode, city: city),
+          create: (_) => SettingsModel(
+            prefs: prefs,
+            darkMode: darkMode,
+            city: city,
+            api: api,
+            host: savedHost,
+          ),
         ),
         ChangeNotifierProvider(
           create: (_) => AuthModel(store: secureStore, hasToken: token != null),

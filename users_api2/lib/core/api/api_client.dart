@@ -9,17 +9,18 @@ import 'api_exception.dart';
 import 'dart:developer';
 
 import 'package:users_api2/core/storage/token_store.dart';
+import 'package:users_api2/core/env.dart';
 
 class ApiClient {
   ApiClient({
     http.Client? client,
-    this.host = 'jsonplaceholder.typicode.com',
+    this.host = Env.host,
     required this.secureStore,
   }) : _client = client ?? http.Client();
 
   final TokenStore secureStore;
   final http.Client _client;
-  final String host;
+  String host;
 
   Future<http.Response> _send(Future<http.Response> Function() call) async {
     try {

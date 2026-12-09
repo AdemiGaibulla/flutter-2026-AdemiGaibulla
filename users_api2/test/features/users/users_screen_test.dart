@@ -13,17 +13,27 @@ import '../../fakes/fake_user_repository.dart';
 
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:users_api2/core/api/api_client.dart';
+
+import '../../fakes/fake_token_store.dart';
 
 Widget buildTestApp(UsersModel usersModel) {
   return MultiProvider(
     providers: [
       ChangeNotifierProvider<UsersModel>.value(value: usersModel),
       ChangeNotifierProvider<SettingsModel>(
-        create: (_) => SettingsModel(
-          prefs: SharedPreferencesAsync(),
-          darkMode: false,
-          city: null,
-        ),
+        create: (_) {
+          final secureStore = FakeTokenStore();
+          final api = ApiClient(secureStore: secureStore);
+
+          return SettingsModel(
+            prefs: SharedPreferencesAsync(),
+            darkMode: false,
+            city: null,
+            api: api,
+            host: api.host,
+          );
+        },
       ),
       ChangeNotifierProvider<AuthModel>(
         create: (_) => AuthModel(store: SecureStore(), hasToken: true),

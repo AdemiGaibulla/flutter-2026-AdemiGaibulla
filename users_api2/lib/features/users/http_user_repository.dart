@@ -16,7 +16,7 @@ class HttpUserRepository implements UserRepository {
   @override
   Future<UsersResult> getAll() async {
     try {
-      final response = await _api.get(Uri.https(_api.host, '/users'));
+      final response = await _api.get(Uri.parse('${_api.host}/users'));
 
       final data = _api.decode(response) as List;
 
@@ -42,7 +42,7 @@ class HttpUserRepository implements UserRepository {
 
   @override
   Future<User> getById(int id) async {
-    final response = await _api.get(Uri.https(_api.host, '/users/$id'));
+    final response = await _api.get(Uri.parse('${_api.host}/users/$id'));
 
     try {
       final data = _api.decode(response) as Map<String, dynamic>;
@@ -61,7 +61,7 @@ class HttpUserRepository implements UserRepository {
     });
 
     final response = await _api.post(
-      Uri.https(_api.host, '/users'),
+      Uri.parse('${_api.host}/users'),
       body: body,
     );
 
