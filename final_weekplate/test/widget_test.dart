@@ -103,11 +103,7 @@ void main() {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [
-          Locale('en'),
-          Locale('ru'),
-          Locale('kk'),
-        ],
+        supportedLocales: const [Locale('en'), Locale('ru'), Locale('kk')],
         home: MealsScreen(notifier: notifier),
       ),
     );
@@ -136,11 +132,7 @@ void main() {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [
-          Locale('en'),
-          Locale('ru'),
-          Locale('kk'),
-        ],
+        supportedLocales: const [Locale('en'), Locale('ru'), Locale('kk')],
         home: WeekPlanScreen(
           notifier: weekPlanNotifier,
           mealsNotifier: mealsNotifier,
@@ -169,11 +161,7 @@ void main() {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [
-          Locale('en'),
-          Locale('ru'),
-          Locale('kk'),
-        ],
+        supportedLocales: const [Locale('en'), Locale('ru'), Locale('kk')],
         home: ProfileScreen(
           onOpenSettings: () {
             settingsOpened = true;

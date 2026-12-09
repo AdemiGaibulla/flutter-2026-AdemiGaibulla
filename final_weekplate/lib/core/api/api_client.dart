@@ -11,11 +11,8 @@ class ApiClient {
   final String baseUrl;
   final Future<void> Function()? onUnauthorized;
 
-  ApiClient({
-    required this.baseUrl,
-    http.Client? client,
-    this.onUnauthorized,
-  }) : _client = client ?? http.Client();
+  ApiClient({required this.baseUrl, http.Client? client, this.onUnauthorized})
+    : _client = client ?? http.Client();
 
   Future<dynamic> get(String path, {Map<String, String>? headers}) async {
     return _send(() {

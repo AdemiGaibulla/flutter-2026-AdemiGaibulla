@@ -117,7 +117,6 @@ class _MealsScreenState extends State<MealsScreen> {
     );
   }
 
-
   Widget _buildMealList(List<Meal> meals) {
     return RefreshIndicator(
       onRefresh: widget.notifier.loadMeals,
@@ -127,8 +126,7 @@ class _MealsScreenState extends State<MealsScreen> {
             return GridView.builder(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(10),
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 3,
                 crossAxisSpacing: 10,

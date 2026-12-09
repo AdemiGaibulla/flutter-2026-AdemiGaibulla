@@ -86,15 +86,13 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
     );
   }
 
-
   Widget _buildPlanList(List<PlannedMeal> plans) {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth >= 600) {
           return GridView.builder(
             padding: const EdgeInsets.all(10),
-            gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               childAspectRatio: 3,
               crossAxisSpacing: 10,
@@ -117,16 +115,13 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
     );
   }
 
-
   Widget _buildPlanCard(PlannedMeal plan) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         leading: _buildImage(plan.meal.image),
         title: Text(plan.meal.name),
-        subtitle: Text(
-          '${plan.date} • ${_getMealTypeLabel(plan.mealType)}',
-        ),
+        subtitle: Text('${plan.date} • ${_getMealTypeLabel(plan.mealType)}'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -158,7 +153,6 @@ class _WeekPlanScreenState extends State<WeekPlanScreen> {
       ),
     );
   }
-
 
   String _getMealTypeLabel(String mealType) {
     final texts = AppLocalizations.of(context);
